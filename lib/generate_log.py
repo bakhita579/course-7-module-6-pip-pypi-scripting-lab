@@ -1,12 +1,15 @@
 from datetime import datetime
 
-import requests
-
 API_URL = "https://jsonplaceholder.typicode.com/posts/1"
 
 
 def fetch_data():
     """Fetch one post from a public API. Returns {} if anything goes wrong."""
+    try:
+        import requests  # third-party package, installed with pip
+    except ImportError:
+        return {}
+
     try:
         response = requests.get(API_URL, timeout=10)
     except requests.RequestException:
